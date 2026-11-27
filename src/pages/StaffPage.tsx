@@ -11,7 +11,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useStaff, Staff, DailySchedules, ALL_DAYS } from '@/hooks/useStaff';
 import { UserPlus, Edit2, Trash2, Users, Phone, Mail, Percent, Clock } from 'lucide-react';
 import { StaffPerformance } from '@/components/StaffPerformance';
-import { useSubscriptionRights } from '@/hooks/useSubscriptionRights';
+import { useSubscriptionRights, IS_STORE_APP } from '@/hooks/useSubscriptionRights';
 import { useNavigate } from 'react-router-dom';
 import { toast } from '@/hooks/use-toast';
 
@@ -56,9 +56,11 @@ const StaffPage = () => {
     if (!isWithinLimit(activeStaff.length, 'maxBarbers')) {
       toast({
         title: 'Limite de votre formule atteinte',
-        description: "Passez à la formule Équipe pour ajouter d'autres membres.",
+        description: IS_STORE_APP
+          ? "Votre formule actuelle ne permet pas d'ajouter d'autres membres."
+          : "Passez à la formule Équipe pour ajouter d'autres membres.",
       });
-      navigate('/abonnement');
+      if (!IS_STORE_APP) navigate('/abonnement');
       return;
     }
     setIsCreateOpen(true);

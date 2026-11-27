@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Crown, Lock } from "lucide-react";
-import { useSubscriptionRights, SubscriptionRights } from "@/hooks/useSubscriptionRights";
+import { useSubscriptionRights, SubscriptionRights, IS_STORE_APP } from "@/hooks/useSubscriptionRights";
 
 interface FeatureGateProps {
   children: React.ReactNode;
@@ -70,7 +70,7 @@ export const FeatureGate = ({
           
           <p className="text-muted-foreground text-sm">
             {!hasFeatureAccess && requiredFeature && (
-              <>Cette fonctionnalité nécessite un abonnement supérieur.</>
+              <>{IS_STORE_APP ? "Cette fonctionnalité n'est pas comprise dans votre formule actuelle." : 'Cette fonctionnalité nécessite un abonnement supérieur.'}</>
             )}
             {!hasLimitAccess && requiredLimit && (
               <>Vous avez atteint la limite de votre plan actuel ({requiredLimit.current} utilisés).</>
@@ -78,6 +78,7 @@ export const FeatureGate = ({
           </p>
         </div>
 
+        {!IS_STORE_APP && (
         <div className="flex flex-col sm:flex-row gap-2 justify-center">
           <Button 
             variant="outline" 
@@ -87,6 +88,7 @@ export const FeatureGate = ({
             {subscriptionTier === 'none' ? 'Découvrir les plans' : 'Mettre à niveau'}
           </Button>
         </div>
+        )}
       </CardContent>
     </Card>
   );

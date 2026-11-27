@@ -5,6 +5,7 @@ import { useCombinedStats } from '@/hooks/useCombinedStats';
 import { useSupabaseAppointments } from '@/hooks/useSupabaseAppointments';
 import { useTransactions } from '@/contexts/TransactionsContext';
 import { useSubscription } from '@/hooks/useSubscription';
+import { IS_STORE_APP } from '@/hooks/useSubscriptionRights';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -230,7 +231,7 @@ const Dashboard = () => {
             <AlertTitle>Abonnement bientôt expiré</AlertTitle>
             <AlertDescription>
               Expire le {format(new Date(subscription_end!), 'dd MMMM yyyy', { locale: fr })}.
-              <Link to="/abonnements" className="underline ml-2">Renouveler</Link>
+              {!IS_STORE_APP && <Link to="/abonnements" className="underline ml-2">Renouveler</Link>}
             </AlertDescription>
           </Alert>
         )}

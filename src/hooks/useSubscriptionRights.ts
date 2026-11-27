@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useSubscription } from './useSubscription';
+import { Capacitor } from '@capacitor/core';
 import { useAuth } from './useAuth';
 
 export interface SubscriptionRights {
@@ -39,8 +40,13 @@ export const SUBSCRIPTION_GATING_ENABLED = false;
 export const SUBSCRIPTIONS_PUBLIC = false;
 const OWNER_EMAILS = ['dylan.cecius@gmail.com', 'demo@appdusalon.com'];
 
+// Dans l'app installée depuis l'App Store ou Google Play, on ne propose ni ne vend
+// aucun abonnement : les boutiques interdisent d'y renvoyer vers un paiement externe.
+// L'abonnement se gère uniquement sur le site appdusalon.com.
+export const IS_STORE_APP = Capacitor.isNativePlatform();
+
 export const canSeeSubscriptions = (email?: string | null) =>
-  SUBSCRIPTIONS_PUBLIC || (!!email && OWNER_EMAILS.includes(email));
+  !IS_STORE_APP && (SUBSCRIPTIONS_PUBLIC || (!!email && OWNER_EMAILS.includes(email)));
 
 const SUBSCRIPTION_RIGHTS: Record<string, SubscriptionRights> = {
   // Plan Gratuit (0€/mois)

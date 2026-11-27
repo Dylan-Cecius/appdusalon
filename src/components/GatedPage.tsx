@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Crown } from 'lucide-react';
 import MainLayout from '@/components/MainLayout';
 import { Button } from '@/components/ui/button';
-import { useSubscriptionRights, SubscriptionRights } from '@/hooks/useSubscriptionRights';
+import { useSubscriptionRights, SubscriptionRights, IS_STORE_APP } from '@/hooks/useSubscriptionRights';
 
 interface GatedPageProps {
   /** Droit requis pour ouvrir la page. */
@@ -35,12 +35,18 @@ const GatedPage = ({ feature, title, plan, children }: GatedPageProps) => {
         <div className="space-y-2">
           <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">{title}</h2>
           <p className="text-muted-foreground">
-            Cette fonction est incluse à partir de la formule <strong className="text-foreground">{plan}</strong>.
+            {IS_STORE_APP ? (
+              <>Cette fonction n'est pas comprise dans votre formule actuelle.</>
+            ) : (
+              <>Cette fonction est incluse à partir de la formule <strong className="text-foreground">{plan}</strong>.</>
+            )}
           </p>
         </div>
-        <Button asChild className="min-h-[48px] px-6 text-base">
-          <Link to="/abonnement">Voir les formules</Link>
-        </Button>
+        {!IS_STORE_APP && (
+          <Button asChild className="min-h-[48px] px-6 text-base">
+            <Link to="/abonnement">Voir les formules</Link>
+          </Button>
+        )}
       </div>
     </MainLayout>
   );
