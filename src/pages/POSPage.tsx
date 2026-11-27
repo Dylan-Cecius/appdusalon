@@ -26,6 +26,26 @@ interface CartItem {
   quantity: number;
 }
 
+// Deux teintes pour distinguer d'un coup d'œil services (violet) et produits (doré)
+const CATALOG_TINT = {
+  services: {
+    tile: 'border-[hsl(249_55%_85%)] bg-[hsl(249_75%_95%)]',
+    tileSelected: 'border-primary bg-[hsl(249_75%_89%)]',
+    badge: 'bg-primary text-primary-foreground',
+    dot: 'bg-primary',
+    tabActive: 'bg-[hsl(249_70%_92%)] text-[hsl(246_60%_32%)] shadow-soft',
+    chip: 'border-[hsl(249_55%_88%)] bg-[hsl(249_70%_97%)]',
+  },
+  products: {
+    tile: 'border-[hsl(34_85%_82%)] bg-[hsl(38_100%_95%)]',
+    tileSelected: 'border-[hsl(30_90%_50%)] bg-[hsl(36_100%_88%)]',
+    badge: 'bg-gold text-ink',
+    dot: 'bg-gold',
+    tabActive: 'bg-[hsl(36_100%_88%)] text-[hsl(28_80%_26%)] shadow-soft',
+    chip: 'border-[hsl(34_85%_82%)] bg-[hsl(38_100%_95%)]',
+  },
+} as const;
+
 const POSPage = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -185,7 +205,7 @@ const POSPage = () => {
             <button
               type="button"
               onClick={() => setIsAddServiceOpen(true)}
-              className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground active:bg-muted"
+              className={cn('flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold text-foreground active:opacity-80', CATALOG_TINT.services.chip)}
             >
               <Plus className="h-4 w-4" />
               Service
@@ -193,7 +213,7 @@ const POSPage = () => {
             <button
               type="button"
               onClick={() => setIsAddProductOpen(true)}
-              className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground active:bg-muted"
+              className={cn('flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold text-foreground active:opacity-80', CATALOG_TINT.products.chip)}
             >
               <Plus className="h-4 w-4" />
               Produit
@@ -216,10 +236,11 @@ const POSPage = () => {
                 onClick={() => setCatalogTab(id)}
                 aria-pressed={catalogTab === id}
                 className={cn(
-                  'h-11 rounded-xl text-sm font-semibold transition-colors',
-                  catalogTab === id ? 'bg-card text-foreground shadow-soft' : 'text-muted-foreground'
+                  'flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors',
+                  catalogTab === id ? CATALOG_TINT[id].tabActive : 'text-muted-foreground'
                 )}
               >
+                <span className={cn('h-2.5 w-2.5 rounded-full', CATALOG_TINT[id].dot)} aria-hidden="true" />
                 {label}
               </button>
             ))}
@@ -257,8 +278,8 @@ const POSPage = () => {
                         type="button"
                         onClick={() => addToCart(service)}
                         className={cn(
-                          'relative flex min-h-[104px] flex-col justify-between gap-3 rounded-2xl border p-4 text-left transition-colors active:bg-muted',
-                          qty > 0 ? 'border-primary bg-accent' : 'border-border bg-card'
+                          'relative flex min-h-[104px] flex-col justify-between gap-3 rounded-2xl border p-4 text-left transition-colors active:opacity-80',
+                          qty > 0 ? CATALOG_TINT[catalogTab].tileSelected : CATALOG_TINT[catalogTab].tile
                         )}
                       >
                         <span className="line-clamp-2 pr-7 text-sm font-semibold leading-snug text-foreground">
@@ -271,7 +292,7 @@ const POSPage = () => {
                           )}
                         </span>
                         {qty > 0 && (
-                          <span className="absolute right-3 top-3 flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-primary-foreground">
+                          <span className={cn('absolute right-3 top-3 flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-bold', CATALOG_TINT[catalogTab].badge)}>
                             {qty}
                           </span>
                         )}

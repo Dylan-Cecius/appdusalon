@@ -28,7 +28,14 @@ const ServiceCard = ({ service, onAdd }: ServiceCardProps) => {
   };
 
   return (
-    <Card className="p-3 sm:p-4 hover:shadow-lg transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 bg-card border-2 hover:border-accent/50 group cursor-pointer">
+    <Card
+      className={`p-3 sm:p-4 hover:shadow-lg transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 border-2 group cursor-pointer ${
+        // Même code couleur que sur mobile : services en violet clair, produits en doré clair
+        service.category === 'produit'
+          ? 'bg-[hsl(38_100%_95%)] border-[hsl(34_85%_82%)] hover:border-[hsl(30_90%_50%)]'
+          : 'bg-[hsl(249_70%_97%)] border-[hsl(249_55%_88%)] hover:border-primary'
+      }`}
+    >
       <div className="flex justify-between items-start mb-2 sm:mb-3">
         <div className="flex-1">
           <div className={`inline-block px-2 py-1 rounded-full text-xs font-medium mb-2 transition-all duration-200 group-hover:scale-105 ${getCategoryColor(service.category)}`}>
