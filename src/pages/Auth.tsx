@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/card';
 import { Eye, EyeOff, ShieldCheck, Sparkles } from 'lucide-react';
 import logoImg from '@/assets/logo-dore.png';
 import { toast } from '@/hooks/use-toast';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 import InstallAppButton from '@/components/InstallAppButton';
 
@@ -491,6 +491,12 @@ const Auth = () => {
         {isLogin && !isForgotPassword && !mfaRequired && (
           <InstallAppButton className="mt-3 border-transparent text-muted-foreground hover:text-foreground" />
         )}
+
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          <Link to="/aide" className="underline">Aide</Link>
+          <span className="mx-2" aria-hidden="true">·</span>
+          <Link to="/confidentialite" className="underline">Confidentialité</Link>
+        </p>
 
         {SOCIAL_LOGIN_ENABLED && !isForgotPassword && !mfaRequired && (
           <>

@@ -25,6 +25,9 @@ import ServicesPage from "./pages/ServicesPage";
 import ProduitsPage from "./pages/ProduitsPage";
 import SubscriptionPage from "./pages/SubscriptionPage";
 import GatedPage from "./components/GatedPage";
+import AccountPage from "./pages/AccountPage";
+import PrivacyPage from "./pages/PrivacyPage";
+import HelpPage from "./pages/HelpPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 const TransactionHistory = lazy(() => import("./pages/TransactionHistory"));
@@ -55,6 +58,9 @@ const App = () => {
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/admin" element={<Admin />} />
                 <Route path="/booking/:salonSlug" element={<BookingPage />} />
+                <Route path="/confidentialite" element={<PrivacyPage />} />
+                <Route path="/aide" element={<HelpPage />} />
+                <Route path="/compte" element={<AuthGuard><AccountPage /></AuthGuard>} />
                 
                 <Route path="/" element={<AuthGuard><Dashboard /></AuthGuard>} />
                 <Route path="/dashboard" element={<AuthGuard><Dashboard /></AuthGuard>} />

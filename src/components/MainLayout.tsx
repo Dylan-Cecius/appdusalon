@@ -88,7 +88,7 @@ const MainLayout = ({ children, cartItemsCount = 0, onCartOpen }: MainLayoutProp
   const isActive = (path: string) => location.pathname === path;
   const pageTitle =
     allNavItems.find((item) => isActive(item.path))?.label ||
-    (isActive('/abonnement') ? 'Abonnement' : 'Tableau de bord');
+    (isActive('/abonnement') ? 'Abonnement' : isActive('/compte') ? 'Mon compte' : 'Tableau de bord');
   const isDemo = user?.email === 'demo@appdusalon.com';
   const showSubscription = canSeeSubscriptions(user?.email);
 
@@ -161,10 +161,12 @@ const MainLayout = ({ children, cartItemsCount = 0, onCartOpen }: MainLayoutProp
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sidebar-accent text-sidebar-accent-foreground font-semibold">
               {user?.email?.[0]?.toUpperCase() || 'U'}
             </div>
-            <div className="min-w-0 flex-1">
+            <Link to="/compte" className="min-w-0 flex-1 rounded-md hover:opacity-80" title="Mon compte">
               <p className="truncate text-sm font-medium text-white">{user?.email}</p>
-              {isDemo && <p className="text-[11px] font-semibold uppercase text-sidebar-primary">Mode démo</p>}
-            </div>
+              <p className="text-[11px] font-semibold uppercase text-sidebar-primary">
+                {isDemo ? 'Mode démo · Mon compte' : 'Mon compte'}
+              </p>
+            </Link>
             <Button
               variant="ghost"
               size="icon"
@@ -283,15 +285,22 @@ const MainLayout = ({ children, cartItemsCount = 0, onCartOpen }: MainLayoutProp
             <SheetTitle className="font-display text-2xl font-bold">Plus</SheetTitle>
           </SheetHeader>
           <div className="space-y-5 px-4 pb-6">
-            <div className="flex items-center gap-3 rounded-2xl bg-sidebar p-4">
+            <Link
+              to="/compte"
+              onClick={() => setMoreOpen(false)}
+              className="flex items-center gap-3 rounded-2xl bg-sidebar p-4 active:opacity-90"
+            >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sidebar-primary font-semibold text-sidebar-primary-foreground">
                 {user?.email?.[0]?.toUpperCase() || 'U'}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-white">{user?.email}</p>
-                {isDemo && <p className="text-[11px] font-semibold uppercase text-sidebar-primary">Mode démo</p>}
+                <p className="text-[11px] font-semibold uppercase text-sidebar-primary">
+                  {isDemo ? 'Mode démo · Mon compte' : 'Mon compte'}
+                </p>
               </div>
-            </div>
+              <ChevronRight className="h-[18px] w-[18px] shrink-0 text-sidebar-foreground" />
+            </Link>
 
             {moreGroups.map((group) => (
               <div key={group.label} className="space-y-2">
