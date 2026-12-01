@@ -27,6 +27,11 @@ jobs:
       - run: npx vite build
       # Application monopage : toute adresse inconnue renvoie l'application
       - run: cp dist/index.html dist/404.html
+      # Pages publiques demandées par l'App Store : de vrais fichiers, pour répondre 200 et non 404
+      - run: |
+          for page in aide confidentialite; do
+            mkdir -p dist/$page && cp dist/index.html dist/$page/index.html
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
