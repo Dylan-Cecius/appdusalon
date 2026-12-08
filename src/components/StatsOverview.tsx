@@ -38,19 +38,19 @@ const StatsOverview = ({ stats }: StatsOverviewProps) => {
   const statCards = [
     // CA Section
     {
-      title: "CA du jour",
+      title: "CA encaissé du jour",
       value: `${stats.todayRevenue.toFixed(2)}€`,
       icon: Euro,
       color: "bg-accent/10 text-accent-foreground"
     },
     {
-      title: "CA hebdomadaire",
+      title: "CA encaissé cette semaine",
       value: `${stats.weeklyRevenue.toFixed(2)}€`,
       icon: TrendingUp,
       color: "bg-primary/10 text-primary"
     },
     {
-      title: "CA du mois",
+      title: "CA encaissé ce mois",
       value: `${stats.monthlyRevenue.toFixed(2)}€`,
       icon: TrendingUp,
       color: "bg-pos-success/10 text-pos-success"
@@ -80,7 +80,10 @@ const StatsOverview = ({ stats }: StatsOverviewProps) => {
     <div className="space-y-6">
       {/* Revenue Section */}
       <div>
-        <h3 className="text-lg font-semibold mb-3 text-primary">📈 Chiffre d'affaires</h3>
+        <h3 className="text-lg font-semibold mb-3 text-primary">📈 Chiffre d'affaires encaissé</h3>
+        <p className="text-xs text-muted-foreground -mt-2 mb-3">
+          Ventes de la caisse + rendez-vous marqués « payé » dans l'agenda (heure belge). Les rendez-vous non payés ne sont pas comptés.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {statCards.slice(0, 3).map((stat, index) => {
             const Icon = stat.icon;

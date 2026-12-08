@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { supabase, isSupabaseConfigured } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/use-toast';
-import { fromZonedTime, toZonedTime } from 'date-fns-tz';
+import { toZonedTime } from 'date-fns-tz';
 import { useAuth } from './useAuth';
 
 export interface Transaction {
@@ -74,7 +74,8 @@ export const useSupabaseTransactions = () => {
         return;
       }
 
-      const currentTimeUTC = fromZonedTime(new Date(), 'Europe/Paris');
+      // Instant réel de la vente (toISOString est déjà en UTC)
+      const currentTimeUTC = new Date();
       
       const { data: salonIdData } = await supabase.rpc('get_user_salon_id', { _user_id: user.id });
       const { data: employeeIdData } = await supabase.rpc('get_user_employee_id', { _user_id: user.id });

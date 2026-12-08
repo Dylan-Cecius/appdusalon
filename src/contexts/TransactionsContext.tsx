@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import { supabase, isSupabaseConfigured } from '@/integrations/supabase/client';
 import { toast } from '@/components/ui/use-toast';
-import { fromZonedTime, toZonedTime } from 'date-fns-tz';
+import { toZonedTime } from 'date-fns-tz';
 import { useAuth } from '@/hooks/useAuth';
 
 export interface Transaction {
@@ -15,6 +15,9 @@ export interface Transaction {
   totalAmount: number;
   paymentMethod: 'cash' | 'card';
   transactionDate: Date;
+  /** Instant réel de l'encaissement (UTC), tel que stocké en base */
+  recordedAt?: Date;
+  salonId?: string;
   clientId?: string;
   staffId?: string;
 }
@@ -22,7 +25,7 @@ export interface Transaction {
 interface TransactionsContextType {
   transactions: Transaction[];
   loading: boolean;
-  addTransaction: (transaction: Omit<Transaction, 'id' | 'transactionDate'>) => Promise<Transaction | undefined>;
+  addTransaction: (transaction: Omit<Transaction, 'id' | 'transactionDate' | 'recordedAt' | 'salonId'>) => Promise<Transaction | undefined>;
   updateTransaction: (id: string, updates: Partial<Transaction>) => Promise<void>;
   deleteTransaction: (id: string) => Promise<void>;
   refreshTransactions: () => Promise<void>;
@@ -59,7 +62,9 @@ export const TransactionsProvider = ({ children }: { children: ReactNode }) => {
         items: tx.items as any,
         totalAmount: tx.total_amount,
         paymentMethod: tx.payment_method as 'cash' | 'card',
-        transactionDate: toZonedTime(new Date(tx.transaction_date), 'Europe/Paris')
+        transactionDate: toZonedTime(new Date(tx.transaction_date), 'Europe/Paris'),
+        recordedAt: new Date(tx.transaction_date),
+        salonId: tx.salon_id ?? undefined
       })) || [];
 
       console.log('[Transactions] fetch success', formattedTransactions.length, 'transactions');
@@ -73,13 +78,15 @@ export const TransactionsProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // Add new transaction
-  const addTransaction = async (transaction: Omit<Transaction, 'id' | 'transactionDate'>) => {
+  const addTransaction = async (transaction: Omit<Transaction, 'id' | 'transactionDate' | 'recordedAt' | 'salonId'>) => {
     try {
       if (!isSupabaseConfigured) {
+        const nowInstant = new Date();
         const newTransaction: Transaction = {
           ...transaction,
           id: Date.now().toString(),
-          transactionDate: toZonedTime(new Date(), 'Europe/Paris')
+          transactionDate: toZonedTime(nowInstant, 'Europe/Paris'),
+          recordedAt: nowInstant
         };
         setTransactions(prev => [newTransaction, ...prev]);
         return newTransaction;
@@ -94,7 +101,8 @@ export const TransactionsProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
 
-      const currentTimeUTC = fromZonedTime(new Date(), 'Europe/Paris');
+      // Instant réel de la vente (toISOString est déjà en UTC)
+      const currentTimeUTC = new Date();
       
       const { data: salonIdData } = await supabase.rpc('get_user_salon_id', { _user_id: user.id });
       const { data: employeeIdData } = await supabase.rpc('get_user_employee_id', { _user_id: user.id });
@@ -131,7 +139,9 @@ export const TransactionsProvider = ({ children }: { children: ReactNode }) => {
         items: (data as any).items as any,
         totalAmount: (data as any).total_amount,
         paymentMethod: (data as any).payment_method as 'cash' | 'card',
-        transactionDate: toZonedTime(new Date((data as any).transaction_date), 'Europe/Paris')
+        transactionDate: toZonedTime(new Date((data as any).transaction_date), 'Europe/Paris'),
+        recordedAt: new Date((data as any).transaction_date),
+        salonId: (data as any).salon_id ?? undefined
       };
 
       // Update state immediately for live stats
@@ -393,7 +403,9 @@ export const TransactionsProvider = ({ children }: { children: ReactNode }) => {
             items: newRecord.items,
             totalAmount: newRecord.total_amount,
             paymentMethod: newRecord.payment_method as 'cash' | 'card',
-            transactionDate: toZonedTime(new Date(newRecord.transaction_date), 'Europe/Paris')
+            transactionDate: toZonedTime(new Date(newRecord.transaction_date), 'Europe/Paris'),
+            recordedAt: new Date(newRecord.transaction_date),
+            salonId: newRecord.salon_id ?? undefined
           };
           setTransactions(prev => {
             if (prev.some(tx => tx.id === newTransaction.id)) return prev;
@@ -411,7 +423,9 @@ export const TransactionsProvider = ({ children }: { children: ReactNode }) => {
             items: updatedRecord.items,
             totalAmount: updatedRecord.total_amount,
             paymentMethod: updatedRecord.payment_method as 'cash' | 'card',
-            transactionDate: toZonedTime(new Date(updatedRecord.transaction_date), 'Europe/Paris')
+            transactionDate: toZonedTime(new Date(updatedRecord.transaction_date), 'Europe/Paris'),
+            recordedAt: new Date(updatedRecord.transaction_date),
+            salonId: updatedRecord.salon_id ?? undefined
           };
           setTransactions(prev => 
             prev.map(tx => tx.id === updatedTransaction.id ? updatedTransaction : tx)

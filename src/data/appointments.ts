@@ -13,6 +13,7 @@ export interface Appointment {
   isPaid: boolean;
   barberId?: string;
   staffId?: string;
+  salonId?: string;
 }
 
 // Mock appointments for demonstration
