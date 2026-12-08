@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    width: 430px; height: 932px; overflow: hidden; background: #17132B; color: #fff;
+    font-family: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  h1 { margin: 58px 28px 0; font-size: 39px; line-height: 1.06; font-weight: 700; letter-spacing: -0.02em; text-align: center; }
+  h1 span { display: block; }
+  h1 .gold { color: #FFB86B; }
+  .phone {
+    margin-top: 34px; width: 338px; height: 732.5px; flex: none;
+    border-radius: 34px 34px 0 0; overflow: hidden;
+    border: 5px solid #2E2850; border-bottom: 0; box-sizing: content-box; background: #FAF9FD;
+  }
+  .phone img { display: block; width: 338px; height: auto; }
+</style>
+</head>
+<body>
+  <h1><span id="l1"></span><span id="l2" class="gold"></span></h1>
+  <div class="phone"><img id="img" alt=""></div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.getElementById('l1').textContent = q.get('l1') || '';
+    document.getElementById('l2').textContent = q.get('l2') || '';
+    document.getElementById('img').src = q.get('img') || '';
+  </script>
+</body>
+</html>
