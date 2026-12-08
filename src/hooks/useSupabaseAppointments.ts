@@ -33,6 +33,7 @@ export const useSupabaseAppointments = () => {
           status,
           is_paid,
           notes,
+          salon_id,
           created_at,
           updated_at
         `)
@@ -52,7 +53,8 @@ export const useSupabaseAppointments = () => {
         totalPrice: apt.total_price,
         notes: apt.notes,
         isPaid: apt.is_paid,
-        barberId: apt.barber_id
+        barberId: apt.barber_id,
+        salonId: apt.salon_id ?? undefined
       })) || [];
 
       console.log('[Appointments] fetch success', formattedAppointments.length);
